@@ -1,0 +1,4 @@
+[
+  {"source": "Machine Learning", "target": "Artificial Intelligence", "type": "IS_PART_OF"},
+  {"source": "Natural Language Processing", "target": "Artificial Intelligence", "type": "IS_PART_OF"}
+]

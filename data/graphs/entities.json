@@ -1,0 +1,5 @@
+[
+  {"name": "Artificial Intelligence", "type": "Technology", "description": "Branch of computer science"},
+  {"name": "Machine Learning", "type": "Technology", "description": "Subset of AI"},
+  {"name": "Natural Language Processing", "type": "Technology", "description": "AI for text processing"}
+]
