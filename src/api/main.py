@@ -5,7 +5,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
 import uuid
-import asyncio
 
 from ..config.settings import settings
 from ..agents.query_agent import QueryAgent
@@ -33,7 +32,7 @@ query_agent = QueryAgent()
 class ChatRequest(BaseModel):
     message: str
     conversation_id: Optional[str] = None
-    
+
 class ChatResponse(BaseModel):
     message: str
     conversation_id: str
@@ -66,21 +65,19 @@ async def chat(request: ChatRequest):
     try:
         # Generate conversation ID if not provided
         conversation_id = request.conversation_id or str(uuid.uuid4())
-        
+
         # Process query with agent
-        analysis_result = await query_agent.process({
-            "query": request.message
+        result = await query_agent.process({
+            "query": request.message,
+            "conversation_id": conversation_id
         })
-        
-        # Generate response (simplified for demo)
-        response_text = f"Based on my analysis, here's information about: {request.message}"
-        
+
         return ChatResponse(
-            message=response_text,
-            conversation_id=conversation_id,
-            confidence_score=analysis_result.get("confidence", 0.8)
+            message=result["response"],
+            conversation_id=result["conversation_id"],
+            confidence_score=result["confidence_score"]
         )
-        
+
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
